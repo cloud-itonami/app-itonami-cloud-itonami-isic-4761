@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StorefrontShift } from './StorefrontShift.js';
-import type { RetailTransaction } from './RetailTransaction.js';
+import type { Isic4761SchemeEntry } from './Isic4761SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FloorStaff {
+export namespace Isic4761Receipt {
   export type PropertyKeys =
-    | 'activeStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hiredDate'
-    | 'hourlyRate'
-    | 'roleCode'
-    | 'shiftId'
-    | 'staffId'
-    | 'staffName'
-    | 'transactionId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assignedShifts: $SingleLinkAccessor<StorefrontShift>;
-    readonly processedTransactions: $SingleLinkAccessor<RetailTransaction>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4761SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeStatus: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,45 +70,39 @@ export namespace FloorStaff {
     /**
      *   property status: active
      *
-     *   display name: 'HiredDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hiredDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HourlyRate'
+     *   display name: 'ReceiptId'
      */
-    readonly hourlyRate: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RoleCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly roleCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftId'
+     *   display name: 'RootCid'
      */
-    readonly shiftId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StaffId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly staffId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StaffName'
+     *   display name: 'StorageBackend'
      */
-    readonly staffName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TransactionId'
-     */
-    readonly transactionId: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,38 +115,44 @@ export namespace FloorStaff {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FloorStaff, FloorStaff.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4761Receipt, Isic4761Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FloorStaff.Props = keyof FloorStaff.Props,
-  > = $Osdk.Instance<FloorStaff, OPTIONS, K>;
+    K extends keyof Isic4761Receipt.Props = keyof Isic4761Receipt.Props,
+  > = $Osdk.Instance<Isic4761Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FloorStaff.Props = keyof FloorStaff.Props,
+    K extends keyof Isic4761Receipt.Props = keyof Isic4761Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FloorStaff extends $ObjectTypeDefinition {
+export interface Isic4761Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FloorStaff';
-  primaryKeyApiName: 'staffId';
+  apiName: 'Isic4761Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FloorStaff.ObjectSet;
-    props: FloorStaff.Props;
-    linksType: FloorStaff.Links;
-    strictProps: FloorStaff.StrictProps;
-    requiredProps: 'staffId';
-    apiName: 'FloorStaff';
-    description: 'A retail floor employee scheduled for shifts at the bookstore/newsstand/stationery storefront.';
-    displayName: 'Floor Staff Member';
+    objectSet: Isic4761Receipt.ObjectSet;
+    props: Isic4761Receipt.Props;
+    linksType: Isic4761Receipt.Links;
+    strictProps: Isic4761Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4761Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4761.';
+    displayName: 'ISIC-4761 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,25 +160,24 @@ export interface FloorStaff extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedShifts: $ObjectMetadata.Link<StorefrontShift, false>;
-      processedTransactions: $ObjectMetadata.Link<RetailTransaction, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic4761SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'staffId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,45 +205,39 @@ export interface FloorStaff extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HiredDate'
+       *   display name: 'OntologyVerificationState'
        */
-      hiredDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HourlyRate'
+       *   display name: 'ReceiptId'
        */
-      hourlyRate: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoleCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      roleCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftId'
+       *   display name: 'RootCid'
        */
-      shiftId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StaffId'
+       *   display name: 'SchemeEntryId'
        */
-      staffId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StaffName'
+       *   display name: 'StorageBackend'
        */
-      staffName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TransactionId'
-       */
-      transactionId: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,22 +250,28 @@ export interface FloorStaff extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FloorStaff';
+    rid: 'ri.Isic4761Receipt';
     status: 'ACTIVE';
-    titleProperty: 'staffId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FloorStaff = {
+export const Isic4761Receipt = {
   type: 'object',
-  apiName: 'FloorStaff',
+  apiName: 'Isic4761Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'staffId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FloorStaff',
+    rid: 'ri.Isic4761Receipt',
   },
-} satisfies FloorStaff & { internalDoNotUseMetadata: { rid: string } } as FloorStaff;
+} satisfies Isic4761Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4761Receipt;

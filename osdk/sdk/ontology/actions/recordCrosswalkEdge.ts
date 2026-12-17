@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace logRetailTransaction {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,38 +53,32 @@ export namespace logRetailTransaction {
       nullable: false;
       type: 'string';
     };
-    paymentMethod: {
-      displayName: 'PaymentMethod';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    quantitySold: {
-      displayName: 'QuantitySold';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    totalAmount: {
-      displayName: 'TotalAmount';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    transactionId: {
-      displayName: 'TransactionId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    transactionTimestamp: {
-      displayName: 'TransactionTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    transactionType: {
-      displayName: 'TransactionType';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,10 +98,16 @@ export namespace logRetailTransaction {
   };
 
   /**
-   * Record a new sale or return transaction at the storefront counter, linking it to the relevant inventory item and floor staff member.
+   * Record a verified crosswalk edge from ISIC-4761.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,17 +115,15 @@ export namespace logRetailTransaction {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly paymentMethod?: ActionParam.PrimitiveType<'string'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly quantitySold: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalAmount: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly transactionId: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly transactionTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly transactionType: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace logRetailTransaction {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a new sale or return transaction at the storefront counter, linking it to the relevant inventory item and floor staff member.
+     * Record a verified crosswalk edge from ISIC-4761.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: logRetailTransaction.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<logRetailTransaction.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Record a new sale or return transaction at the storefront counter, linking it to the relevant inventory item and floor staff member.
+ * Record a verified crosswalk edge from ISIC-4761.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [paymentMethod]
- * @param {ActionParam.PrimitiveType<"integer">} quantitySold
- * @param {ActionParam.PrimitiveType<"double">} totalAmount
- * @param {ActionParam.PrimitiveType<"string">} transactionId
- * @param {ActionParam.PrimitiveType<"timestamp">} [transactionTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} transactionType
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface logRetailTransaction extends ActionDefinition<logRetailTransaction.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'logRetailTransaction';
-    description: 'Record a new sale or return transaction at the storefront counter, linking it to the relevant inventory item and floor staff member.';
-    displayName: 'Log Retail Transaction';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-4761.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      RetailTransaction: {
+      Isic4761CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: logRetailTransaction.ParamsDefinition;
-    rid: 'ri.action.log-retail-transaction';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'log-retail-transaction';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: logRetailTransaction.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'logRetailTransaction';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'log-retail-transaction';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const logRetailTransaction: logRetailTransaction = {
-  apiName: 'logRetailTransaction',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'log-retail-transaction',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
